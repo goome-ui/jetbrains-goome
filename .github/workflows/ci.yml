@@ -21,9 +21,15 @@ jobs:
       - name: goome sources
         run: |
           mkdir -p deps
-          for r in docs website c-goome goome-cli vscode-goome; do
+          for r in docs website c-goome goome-cli; do
             git clone -q --depth 1 "https://github.com/goome-ui/$r.git" "deps/$r"
           done
+          b="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          if git ls-remote --exit-code --heads https://github.com/goome-ui/vscode-goome.git "$b" >/dev/null; then
+            git clone -q --depth 1 -b "$b" https://github.com/goome-ui/vscode-goome.git deps/vscode-goome
+          else
+            git clone -q --depth 1 https://github.com/goome-ui/vscode-goome.git deps/vscode-goome
+          fi
       - uses: actions/setup-java@v5
         with:
           distribution: temurin

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.8
+
+- Sky is in the theme preset live template for every language
+- quick docs and completion know goome_window_icon and the other goome 0.5.8 names
+- Update goome works on C# projects that keep versions in Directory.Packages.props, that needs goome-cli 0.5.8
+- text from project files cant put html into the goome notifications anymore
+
 ## 0.5.7
 
 - new Update goome button: checks the newest goome for your project and bumps it, it is in the goome tool window and Tools > goome, asks before it changes anything and before it runs the restore command
